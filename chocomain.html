@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day for Aaru</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c1810, #1a0f0a);
+            color: #f5e6d3;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+        .page {
+            display: none;
+            max-width: 600px;
+            padding: 20px;
+            position: relative;
+        }
+        .active {
+            display: block;
+        }
+        .cursive {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fadeScale 2s ease-in-out forwards;
+        }
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .typewriter {
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-right: 2px solid #f5e6d3;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #f5e6d3; }
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            background: rgba(0, 0, 0, 0.5);
+            color: #f5e6d3;
+            border: 2px solid #f5e6d3;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: rgba(210, 105, 30, 0.3);
+        }
+        #noBtn {
+            position: absolute;
+        }
+        .tease-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .visible {
+            opacity: 1;
+        }
+        .melt {
+            animation: melt 2s ease-in-out;
+        }
+        @keyframes melt {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .glow {
+            text-shadow: 0 0 10px #d2691e;
+        }
+        .reveal-text {
+            margin: 10px 0;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        .fade-out {
+            animation: fadeOut 3s ease-in-out forwards;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            .cursive { font-size: 1.5rem; }
+            .typewriter { font-size: 1.2rem; }
+            button { padding: 8px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: The Question -->
+    <div id="page1" class="page active">
+        <div class="cursive">To my Aaru &lt;3</div>
+        <div class="typewriter">Will you be mine forever?</div>
+        <div class="buttons">
+            <button id="yesBtn" onclick="goToPage2()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+        <div id="teaseText" class="tease-text"></div>
+    </div>
+
+    <!-- Page 2: Chocolate Day Reveal -->
+    <div id="page2" class="page">
+        <div class="glow" style="font-size: 2rem; margin-bottom: 20px;">Happy Chocolate Day 🍫</div>
+        <div id="line1" class="reveal-text">They say chocolate is addictive…</div>
+        <div id="line2" class="reveal-text">…now you know why I like you so much.</div>
+        <div id="line3" class="reveal-text">Affected. Completely.</div>
+        <div id="line4" class="reveal-text">One bite was enough.</div>
+        <button onclick="goToPage3()" style="margin-top: 20px;">Continue</button>
+    </div>
+
+    <!-- Page 3: The Real Message -->
+    <div id="page3" class="page">
+        <div class="message" id="realMessage"></div>
+        <div id="finalLine" class="tease-text" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        let teaseIndex = 0;
+        const teaseMessages = ["Really? 😒", "Think again, Madam.", "You already know the answer."];
+        let noClicks = 0;
+
+        function handleNo() {
+            noClicks++;
+            if (noClicks <= teaseMessages.length) {
+                document.getElementById('teaseText').textContent = teaseMessages[noClicks - 1];
+                document.getElementById('teaseText').classList.add('visible');
+                // Move the No button randomly
+                const btn = document.getElementById('noBtn');
+                btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+                btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            } else {
+                // Disable No, make Yes glow
+                document.getElementById('noBtn').style.display = 'none';
+                document.getElementById('yesBtn').style.boxShadow = '0 0 20px #d2691e';
+            }
+        }
+
+        function goToPage2() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            revealLines();
+        }
+
+        function revealLines() {
+            const lines = ['line1', 'line2', 'line3', 'line4'];
+            lines.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible', 'melt');
+                }, index * 2000);
+            });
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+            revealMessage();
+        }
+
+        function revealMessage() {
+            const message = `Madam... don’t misunderstand
+I did try to send youh chocolates…
+But sadly delivery + heat had other plans
+So please I need one help from youh today…
+While going to clg, can youh stop at a shop for me??
+To get chocolates
+Pretend we both there choosing chocolates, I’ll catch youh in video call <3`;
+            const element = document.getElementById('realMessage');
+            let i = 0;
+            const interval = setInterval(() => {
+                element.textContent += message[i];
+                i++;
+                if (i >= message.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('finalLine').textContent = "Chocolate Day feels better with you.";
+                        document.getElementById('finalLine').classList.add('visible');
+                        setTimeout(() => {
+                            document.getElementById('page3').classList.add('fade-out');
+                        }, 3000);
+                    }, 1000);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
